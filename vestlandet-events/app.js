@@ -425,7 +425,7 @@ function rerender() { const y = window.scrollY; route(); window.scrollTo(0, y); 
 function updateCount() {
   const n = myEvents().filter((e) => endOf(e) >= todayIso()).length, el = document.getElementById("mineCount");
   el.textContent = n; el.hidden = !n;
-  const nn = recentEvents().filter(isNew).length, ne = document.getElementById("newCount");
+  const nn = visible(recentEvents()).filter(isNew).length, ne = document.getElementById("newCount");
   if (ne) { ne.textContent = nn; ne.hidden = !nn; }
 }
 function toast(msg) {
