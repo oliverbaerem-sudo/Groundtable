@@ -900,6 +900,8 @@ const SEED = [
   { id: "stadion-vaercup4-bowling-2027", added: "2026-12-03", year: 2027, info: "https://data.bowling.no/terminliste/pdf/", name: "Stadion Bowling Værcup 4", m: 3, d: 16, end: 18, place: "Stadion, Sandnes", region: "rogaland", sport: "Bowling" },
   { id: "flint-cup-bowling-2027", added: "2026-12-03", year: 2027, info: "https://data.bowling.no/terminliste/pdf/", name: "Flint Cup 2027 (bowling)", m: 3, d: 4, end: 7, place: "Bowl Haugesund", region: "rogaland", sport: "Bowling" },
   { id: "tinde-open-bowling-2027", added: "2026-12-03", year: 2027, info: "https://data.bowling.no/terminliste/pdf/", name: "Tinde Open (bowling)", m: 3, d: 1, end: 7, place: "Panorama, Molde", region: "more", sport: "Bowling" },
+  // --- Innsamling 2026-12-04 ---
+  { id: "markatrimmen-2027", added: "2026-12-04", year: 2027, info: "https://running.life/en/event/markatrimmen", url: "https://live.eqtiming.com/84860", name: "Markatrimmen (langrenn klassisk 40 og 13 km, trim)", m: 2, d: 6, place: "Trondheim", region: "trondelag", sport: "Langrenn" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
