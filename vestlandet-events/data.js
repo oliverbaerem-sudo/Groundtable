@@ -32,7 +32,7 @@ const BOARD_SPORTS = SPORT_GROUPS["Brettsport"];
 // EKSEMPELDATA. Datoene er omtrentlige og gjentas hvert år (m = måned, d = dag).
 // Sjekk alltid dato hos arrangøren. Legg til egne på «Mine» for riktige datoer.
 const SEED = [
-  { id: "bergen-city-marathon", contact: { name: "Janne Jensen", role: "arrangementssjef", org: "Bergen City Marathon", email: "janne@bergencitymarathon.no" }, on: { 2027: { m: 4, d: 24 } }, url: "https://bergencitymarathon.no/", big: true, name: "Bergen City Marathon", m: 4, d: 25, place: "Bergen", region: "vestland", sport: "Løping" },
+  { id: "bergen-city-marathon", participants: { expected: 24000, basis: "rundt 24 000 påmeldte 2026 (Visit Bergen/VisitNorway)", asOf: "2026-12-07", src: "https://www.visitnorway.no/events/bergen-city-marathon/511608/" }, contact: { name: "Janne Jensen", role: "arrangementssjef", org: "Bergen City Marathon", email: "janne@bergencitymarathon.no" }, on: { 2027: { m: 4, d: 24 } }, url: "https://bergencitymarathon.no/", big: true, name: "Bergen City Marathon", m: 4, d: 25, place: "Bergen", region: "vestland", sport: "Løping" },
   { id: "voss-ekstremsportveko", board: true, on: { 2027: { m: 6, d: 27, end: 34 } }, url: "https://ekstremsportveko.com/en", big: true, name: "Ekstremsportveko", m: 6, d: 20, end: 28, place: "Voss", region: "vestland", sport: "Ekstremsport" },
   { id: "norseman", participants: { expected: 250, basis: "startplasser (maks, fullt)", asOf: "2026-11-18", src: "https://www.nxtri.com/news/from-6304-dreamers-to-250-warriors" }, on: { 2027: { m: 8, d: 7 } }, url: "https://www.nxtri.com/", big: true, name: "Norseman Xtreme Triathlon", m: 8, d: 1, place: "Eidfjord", region: "vestland", sport: "Triatlon" },
   { id: "skala-opp", big: true, name: "Skåla Opp", m: 8, d: 8, place: "Loen, Stryn", region: "vestland", sport: "Løping" },
@@ -902,6 +902,8 @@ const SEED = [
   { id: "tinde-open-bowling-2027", added: "2026-12-03", year: 2027, info: "https://data.bowling.no/terminliste/pdf/", name: "Tinde Open (bowling)", m: 3, d: 1, end: 7, place: "Panorama, Molde", region: "more", sport: "Bowling" },
   // --- Innsamling 2026-12-04 ---
   { id: "markatrimmen-2027", added: "2026-12-04", year: 2027, info: "https://running.life/en/event/markatrimmen", url: "https://live.eqtiming.com/84860", name: "Markatrimmen (langrenn klassisk 40 og 13 km, trim)", m: 2, d: 6, place: "Trondheim", region: "trondelag", sport: "Langrenn" },
+  // --- Innsamling 2026-12-07 ---
+  { id: "fim-snowcross-vm-trondheim-2027", added: "2026-12-07", year: 2027, url: "https://www.fim-moto.com/en/news/news-detail/article/provisional-calendar-announced-for-the-2027-fim-snowcross-world-championship", name: "FIM Snowcross VM, sesongfinale (foreløpig kalender)", m: 4, d: 9, end: 10, place: "Trondheim", region: "trondelag", sport: "Motorsport", big: true },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
@@ -914,4 +916,5 @@ const PLANNED = [
   { id: "clash-of-the-vikings-sola", added: "2026-12-05", name: "Clash of the Vikings – Winner takes all (skateboard)", place: "Sola", region: "rogaland", sport: "Skateboard", board: true, when: "27. februar (årstall ikke oppgitt i kalenderen)", note: "Oppført i Brettforbundets skate-kalender uten årstall; sannsynligvis 2027, bekreft hos arrangør", url: "https://www.brettforbundet.no/skate/events" },
   // --- Innsamling 2026-12-06 ---
   { id: "vm-curling-stavanger-2028", added: "2026-12-06", name: "VM i curling", place: "Sørmarka Arena, Stavanger", region: "rogaland", sport: "Curling", when: "våren 2028, dato ikke fastsatt", note: "Norges Curlingforbund fikk statlig tilskudd til VM i curling i Stavanger.", info: "https://www.regjeringen.no/no/aktuelt/tilskudd-til-internasjonale-idrettsarrangementer-i-norge/id3166086/", big: true },
+  { id: "stavanger-tre-sjoers-lop-2027", added: "2026-12-07", name: "Stavanger Tre Sjøers Løp (halvmaraton)", place: "Stavanger", region: "rogaland", sport: "Løping", when: "Tidlig i november 2027", info: "https://www.finishers.com/no/arrangement/stavanger-tre-sjoers-lop" },
 ];
