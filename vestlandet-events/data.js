@@ -904,6 +904,9 @@ const SEED = [
   { id: "markatrimmen-2027", added: "2026-12-04", year: 2027, info: "https://running.life/en/event/markatrimmen", url: "https://live.eqtiming.com/84860", name: "Markatrimmen (langrenn klassisk 40 og 13 km, trim)", m: 2, d: 6, place: "Trondheim", region: "trondelag", sport: "Langrenn" },
   // --- Innsamling 2026-12-07 ---
   { id: "fim-snowcross-vm-trondheim-2027", added: "2026-12-07", year: 2027, url: "https://www.fim-moto.com/en/news/news-detail/article/provisional-calendar-announced-for-the-2027-fim-snowcross-world-championship", name: "FIM Snowcross VM, sesongfinale (foreløpig kalender)", m: 4, d: 9, end: 10, place: "Trondheim", region: "trondelag", sport: "Motorsport", big: true },
+  // --- Innsamling 2026-12-08 ---
+  { id: "nm-hopp-liten-bakke-kvinner-2027", added: "2026-12-08", year: 2027, info: "https://prod.skiforbundet.no/globalassets/04-gren---medier/hopp/terminliste/hoppkalender-2026-2027.pdf", name: "NM skihopp liten bakke kvinner", m: 1, d: 15, end: 16, place: "Midtstulia, Oslo", region: "ostlandet", sport: "Skihopp" },
+  { id: "nm-hopp-stor-bakke-granasen-2027", added: "2026-12-08", year: 2027, info: "https://prod.skiforbundet.no/globalassets/04-gren---medier/hopp/terminliste/hoppkalender-2026-2027.pdf", name: "NM skihopp stor bakke menn og kombinert", m: 1, d: 27, place: "Granåsen, Trondheim", region: "trondelag", sport: "Skihopp" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
