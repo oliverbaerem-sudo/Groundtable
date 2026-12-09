@@ -907,6 +907,10 @@ const SEED = [
   // --- Innsamling 2026-12-08 ---
   { id: "nm-hopp-liten-bakke-kvinner-2027", added: "2026-12-08", year: 2027, info: "https://prod.skiforbundet.no/globalassets/04-gren---medier/hopp/terminliste/hoppkalender-2026-2027.pdf", name: "NM skihopp liten bakke kvinner", m: 1, d: 15, end: 16, place: "Midtstulia, Oslo", region: "ostlandet", sport: "Skihopp" },
   { id: "nm-hopp-stor-bakke-granasen-2027", added: "2026-12-08", year: 2027, info: "https://prod.skiforbundet.no/globalassets/04-gren---medier/hopp/terminliste/hoppkalender-2026-2027.pdf", name: "NM skihopp stor bakke menn og kombinert", m: 1, d: 27, place: "Granåsen, Trondheim", region: "trondelag", sport: "Skihopp" },
+  // --- Innsamling 2026-12-09 ---
+  { id: "ultrabirken-mtb-2027", added: "2026-12-09", year: 2027, url: "https://birken.no/en/cycling/ultrabirken-cycle", name: "UltraBirken MTB (ca. 101 km, Pellestova–Lillehammer)", m: 8, d: 28, place: "Pellestova–Lillehammer", region: "innlandet", sport: "Terrengsykling" },
+  { id: "halvbirken-mtb-2027", added: "2026-12-09", year: 2027, url: "https://birken.no/en/cycling/halvbirken-cycle-41-km", name: "HalvBirken sykkel (41 km MTB, Pellestova–Lillehammer)", m: 8, d: 28, place: "Pellestova–Lillehammer", region: "innlandet", sport: "Terrengsykling" },
+  { id: "sjusjoen-skimaraton-2027", added: "2026-12-09", year: 2027, info: "https://gotrail.run/en/race/sjusjoen-skimaraton", name: "Sjusjøen Skimaraton (19–40 km)", m: 2, d: 13, place: "Sjusjøen", region: "innlandet", sport: "Langrenn" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
