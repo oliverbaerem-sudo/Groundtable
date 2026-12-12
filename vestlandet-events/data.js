@@ -913,6 +913,8 @@ const SEED = [
   { id: "sjusjoen-skimaraton-2027", added: "2026-12-09", year: 2027, info: "https://gotrail.run/en/race/sjusjoen-skimaraton", name: "Sjusjøen Skimaraton (19–40 km)", m: 2, d: 13, place: "Sjusjøen", region: "innlandet", sport: "Langrenn" },
   // --- Innsamling 2026-12-11 ---
   { id: "nordasenrennet-2027", added: "2026-12-11", year: 2027, info: "https://running.life/no/event/nordasenrennet", name: "Nordåsenrennet (fristil, felles start fra 13 år)", m: 3, d: 13, place: "Nordåsen Skistadion, Maura", region: "ostlandet", sport: "Langrenn" },
+  // --- Innsamling 2026-12-12 ---
+  { id: "krokhol-open-dgpt-2027", added: "2026-12-12", year: 2027, url: "https://azat.tv/en/krokhol-open-returns-to-dgpt-2027/", name: "Krokhol Open (DGPT, discgolf)", m: 7, d: 16, end: 18, place: "Krokhol Disc Golf, Siggerud", region: "ostlandet", sport: "Annet", big: true },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
