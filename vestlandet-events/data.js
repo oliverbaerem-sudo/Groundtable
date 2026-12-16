@@ -185,7 +185,7 @@ const SEED = [
   { id: "masters-world-cup-langrenn-tromso-2027", added: "2026-11-17", year: 2027, url: "https://msm.no/en/masters-world-cup/", name: "Masters World Cup langrenn", m: 2, d: 26, end: 32, place: "Tromsø", region: "nord", sport: "Langrenn", big: true },
   // --- Innsamling 2026-11-17 (natt 2) ---
   { id: "winterrun-bergen-2027", added: "2026-11-17", year: 2027, info: "https://running.life/en/event/winterrun-bergen", name: "Winterrun Bergen (5 og 10 km)", m: 2, d: 6, place: "Bergen sentrum", region: "vestland", sport: "Løping" },
-  { id: "winterrun-oslo-2027", participants: { expected: 2000, basis: "deltakere 2026 (arrangøren, rundet)", asOf: "2026-12-03", src: "https://www.winterrun.no/oslo/" }, added: "2026-11-17", year: 2027, info: "https://running.life/en/event/winterrun-oslo", name: "Winterrun Oslo (5 og 10 km)", m: 1, d: 30, place: "Oslo", region: "ostlandet", sport: "Løping" },
+  { id: "winterrun-oslo-2027", participants: { expected: 2000, basis: "deltakere 2026 (arrangøren, rundet)", asOf: "2026-12-16", src: "https://www.winterrun.no/oslo/" }, added: "2026-11-17", year: 2027, info: "https://running.life/en/event/winterrun-oslo", name: "Winterrun Oslo (5 og 10 km)", m: 1, d: 30, place: "Oslo", region: "ostlandet", sport: "Løping" },
   { id: "ulriken-opp-2027", added: "2026-11-17", year: 2027, info: "https://www.fjordnorway.com/en/events/ulriken-opp-race-o5nyzi6qrju6nspjkvvmg", url: "https://ulrikenopp.no/", name: "Ulriken Opp (motbakkeløp)", m: 5, d: 22, place: "Ulriken, Bergen", region: "vestland", sport: "Løping" },
   { id: "bergen-voss-2027", participants: { expected: 1000, basis: "arrangøren: over 1000 syklister", asOf: "2026-11-18", src: "https://www.bergen-voss.no/" }, added: "2026-11-17", year: 2027, url: "https://www.bergen-voss.no/", info: "https://en.visitbergen.com/whats-on/sports", name: "Bergen–Voss (sykkelritt)", m: 6, d: 5, place: "Bergen–Voss", region: "vestland", sport: "Sykling" },
   { id: "great-fjord-run-2027", added: "2026-11-17", year: 2027, url: "https://www.knarvikmila.no/", info: "https://en.visitbergen.com/whats-on/sports", name: "The Great Fjord Run (KnarvikMila)", m: 9, d: 3, end: 5, place: "Knarvik, Alver", region: "vestland", sport: "Løping", contact: { org: "FIL-AKS77", email: "info@knarvikmila.no" } },
@@ -930,6 +930,9 @@ const SEED = [
   // --- Innsamling 2026-12-14 ---
   { id: "grenaderlopet-2027", added: "2026-12-14", year: 2027, url: "https://grenaderen.com/", info: "https://running.life/no/event/grenaderlopet", name: "Grenaderløpet (90 km klassisk langrenn, Nittedal–Asker)", m: 2, d: 13, place: "Nittedal–Asker", region: "ostlandet", sport: "Langrenn" },
   { id: "obos-kjelsasrennet-2027", added: "2026-12-14", year: 2027, url: "https://isonen.no/event/cmvtbl7bf03zfbk01t20v6i0b/obos-kjelsasrennet-2027/", info: "https://running.life/no/event/kjelsasrennet", name: "OBOS Kjelsåsrennet (klassisk langrenn, åpent for alle klubber)", m: 1, d: 23, place: "Linderudkollen Skiarena, Oslo", region: "ostlandet", sport: "Langrenn" },
+  // --- Innsamling 2026-12-16 ---
+  { id: "lauritz-bergendahls-minnelop-2027", added: "2026-12-16", year: 2027, info: "https://gotrail.run/en/event/lauritz-bergendahls-minnelop", name: "Lauritz Bergendahls Minneløp (kretsrenn langrenn, klassisk)", m: 1, d: 10, place: "Sørkedalen, Oslo", region: "ostlandet", sport: "Langrenn" },
+  { id: "bislett-spring-5k-2027", added: "2026-12-16", year: 2027, info: "https://trainerday.com/events/no/bislett-spring-5k-2027", name: "Bislett Spring (5 og 10 km)", m: 1, d: 16, place: "Bislett stadion, Oslo", region: "ostlandet", sport: "Løping" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
