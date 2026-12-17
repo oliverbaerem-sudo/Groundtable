@@ -160,7 +160,7 @@ const SEED = [
   { id: "maratonkarusellen-bergen-des", added: "2026-11-17", year: 2027, info: "https://gotrail.run/en/event/maratonkarusellen/2027-12-04", name: "Maratonkarusellen Bergen (21–42 km)", m: 12, d: 4, place: "Bergen", region: "vestland", sport: "Løping" },
   { id: "vinterkarusellen-sorlandet", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/vinterkarusellen-s-rlandet", name: "Vinterkarusellen Sørlandet", m: 1, d: 23, place: "Aquarama, Kristiansand", region: "agder", sport: "Løping" },
   { id: "tyn-deg-5k-kristiansand", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/tyn-deg-5k-4ed76372", name: "Tyn deg 5K", m: 5, d: 1, place: "Kristiansand", region: "agder", sport: "Løping" },
-  { id: "sommerlopet-kristiansand", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/sommerl-pet-a5b35e03", name: "Sommerløpet", m: 6, d: 5, place: "Kristiansand", region: "agder", sport: "Løping" },
+  { id: "sommerlopet-kristiansand", participants: { expected: 4400, basis: "over 4 400 deltok 2026 (arrangørens tekst)", asOf: "2026-12-17", src: "https://running.life/en/event/sommerlopet" }, added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/sommerl-pet-a5b35e03", name: "Sommerløpet", m: 6, d: 5, place: "Kristiansand", region: "agder", sport: "Løping" },
   { id: "backyard-kristiansand-2027", added: "2026-11-17", year: 2027, info: "https://running.life/en/event/backyard-kristiansand", name: "Backyard Kristiansand", m: 9, d: 18, place: "Kristiansand", region: "agder", sport: "Løping" },
   { id: "siddislopet-stavanger", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/siddisl-pet-5bc82e37", name: "Siddisløpet (8,1 km)", m: 4, d: 24, place: "Stavanger", region: "rogaland", sport: "Løping" },
   { id: "stavanger-5k", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/stavanger-5k", name: "Stavanger 5K", m: 5, d: 29, place: "Stavanger", region: "rogaland", sport: "Løping" },
@@ -933,6 +933,8 @@ const SEED = [
   // --- Innsamling 2026-12-16 ---
   { id: "lauritz-bergendahls-minnelop-2027", added: "2026-12-16", year: 2027, info: "https://gotrail.run/en/event/lauritz-bergendahls-minnelop", name: "Lauritz Bergendahls Minneløp (kretsrenn langrenn, klassisk)", m: 1, d: 10, place: "Sørkedalen, Oslo", region: "ostlandet", sport: "Langrenn" },
   { id: "bislett-spring-5k-2027", added: "2026-12-16", year: 2027, info: "https://trainerday.com/events/no/bislett-spring-5k-2027", name: "Bislett Spring (5 og 10 km)", m: 1, d: 16, place: "Bislett stadion, Oslo", region: "ostlandet", sport: "Løping" },
+  // --- Innsamling 2026-12-17 ---
+  { id: "dm-langrenn-hafjell-2027", added: "2026-12-17", year: 2027, url: "https://gotrail.run/no/event/dm-langrend", name: "DM langrenn (Danmarks Skiforbund) med skifestival, Mosetertoppen", m: 3, d: 7, end: 13, place: "Mosetertoppen, Hafjell, Øyer", region: "innlandet", sport: "Langrenn" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
