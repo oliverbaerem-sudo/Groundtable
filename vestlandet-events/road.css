@@ -1,0 +1,91 @@
+/* Veien på forsiden: tre pikselbiler kjører opp og ned et fjell. Ren CSS, ingen skript.
+   Banen (venstre-høyre-posisjon, høyde og tilt) er regnet ut fra fjellprofilen, så bilene følger veien. */
+.intro { position: relative; }
+.intro > .road { --px: 2px; position: absolute; right: 0; top: 4px; width: min(42%, 440px); height: 230px; border-radius: 14px; overflow: hidden; z-index: 1;
+  background: #232827 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 230' preserveAspectRatio='none' shape-rendering='crispEdges'%3E%0A%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232c3332'/%3E%3Cstop offset='1' stop-color='%23222726'/%3E%3C/linearGradient%3E%3C/defs%3E%0A%3Crect width='440' height='230' fill='url%28%23g%29'/%3E%0A%3Cpolygon points='-5,230 -22.0,168.8 -13.2,168.8 -4.4,168.8 4.4,168.5 13.2,167.9 22.0,167.1 30.8,166.1 39.6,164.9 48.4,163.3 57.2,161.4 66.0,159.1 74.8,156.4 83.6,153.2 92.4,149.5 101.2,145.3 110.0,140.5 118.8,135.1 127.6,129.2 136.4,122.7 145.2,115.7 154.0,108.3 162.8,100.8 171.6,93.4 180.4,86.3 189.2,80.0 198.0,74.8 206.8,71.2 215.6,69.2 224.4,69.2 233.2,71.2 242.0,74.8 250.8,80.0 259.6,86.3 268.4,93.4 277.2,100.8 286.0,108.3 294.8,115.7 303.6,122.7 312.4,129.2 321.2,135.1 330.0,140.5 338.8,145.3 347.6,149.5 356.4,153.2 365.2,156.4 374.0,159.1 382.8,161.4 391.6,163.3 400.4,164.9 409.2,166.1 418.0,167.1 426.8,167.9 435.6,168.5 444.4,168.8 453.2,168.8 462.0,168.8 445,230' fill='%23323a39'/%3E%0A%3Cpolyline points='-22.0,168.8 -13.2,168.8 -4.4,168.8 4.4,168.5 13.2,167.9 22.0,167.1 30.8,166.1 39.6,164.9 48.4,163.3 57.2,161.4 66.0,159.1 74.8,156.4 83.6,153.2 92.4,149.5 101.2,145.3 110.0,140.5 118.8,135.1 127.6,129.2 136.4,122.7 145.2,115.7 154.0,108.3 162.8,100.8 171.6,93.4 180.4,86.3 189.2,80.0 198.0,74.8 206.8,71.2 215.6,69.2 224.4,69.2 233.2,71.2 242.0,74.8 250.8,80.0 259.6,86.3 268.4,93.4 277.2,100.8 286.0,108.3 294.8,115.7 303.6,122.7 312.4,129.2 321.2,135.1 330.0,140.5 338.8,145.3 347.6,149.5 356.4,153.2 365.2,156.4 374.0,159.1 382.8,161.4 391.6,163.3 400.4,164.9 409.2,166.1 418.0,167.1 426.8,167.9 435.6,168.5 444.4,168.8 453.2,168.8 462.0,168.8' fill='none' stroke='%23454f4d' stroke-width='3'/%3E%0A%3Cpolyline points='-22.0,194.1 -13.2,194.1 -4.4,194.1 4.4,193.8 13.2,193.2 22.0,192.4 30.8,191.4 39.6,190.2 48.4,188.6 57.2,186.8 66.0,184.5 74.8,181.8 83.6,178.7 92.4,175.1 101.2,171.1 110.0,166.7 118.8,162.0 127.6,156.9 136.4,151.6 145.2,146.3 154.0,140.9 162.8,135.8 171.6,131.1 180.4,126.8 189.2,123.2 198.0,120.4 206.8,118.4 215.6,117.4 224.4,117.4 233.2,118.4 242.0,120.4 250.8,123.2 259.6,126.8 268.4,131.1 277.2,135.8 286.0,140.9 294.8,146.3 303.6,151.6 312.4,156.9 321.2,162.0 330.0,166.7 338.8,171.1 347.6,175.1 356.4,178.7 365.2,181.8 374.0,184.5 382.8,186.8 391.6,188.6 400.4,190.2 409.2,191.4 418.0,192.4 426.8,193.2 435.6,193.8 444.4,194.1 453.2,194.1 462.0,194.1' fill='none' stroke='%231b1f1e' stroke-width='36' stroke-linejoin='round'/%3E%0A%3Cpolyline points='-22.0,194.1 -13.2,194.1 -4.4,194.1 4.4,193.8 13.2,193.2 22.0,192.4 30.8,191.4 39.6,190.2 48.4,188.6 57.2,186.8 66.0,184.5 74.8,181.8 83.6,178.7 92.4,175.1 101.2,171.1 110.0,166.7 118.8,162.0 127.6,156.9 136.4,151.6 145.2,146.3 154.0,140.9 162.8,135.8 171.6,131.1 180.4,126.8 189.2,123.2 198.0,120.4 206.8,118.4 215.6,117.4 224.4,117.4 233.2,118.4 242.0,120.4 250.8,123.2 259.6,126.8 268.4,131.1 277.2,135.8 286.0,140.9 294.8,146.3 303.6,151.6 312.4,156.9 321.2,162.0 330.0,166.7 338.8,171.1 347.6,175.1 356.4,178.7 365.2,181.8 374.0,184.5 382.8,186.8 391.6,188.6 400.4,190.2 409.2,191.4 418.0,192.4 426.8,193.2 435.6,193.8 444.4,194.1 453.2,194.1 462.0,194.1' fill='none' stroke='%23f0e7c8' stroke-opacity='.55' stroke-width='2' stroke-dasharray='10 9'/%3E%0A%3C/svg%3E") center / 100% 100% no-repeat; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04); }
+.road::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--board); opacity: .9; z-index: 5; }
+/* Felt og biler: begge feltene dekker hele fjellet, bilene følger kurven */
+.lane { position: absolute; inset: 0; pointer-events: none; }
+.lane.up { --dir: 1; }
+.lane.down { --dir: -1; }
+.car { position: absolute; left: -50%; bottom: 10%; width: calc(var(--n) * var(--px)); line-height: 0; transform-origin: 50% 90%; animation: driveBack 11s linear infinite; will-change: left, bottom, rotate; --dir: -1; }
+.lane.up .car { animation-name: drive; --dir: 1; }
+.lane.up .spr { scale: -1 1; }
+.car.c1 { --n: 54; animation-delay: -1s; }
+.car.c2 { --n: 54; animation-delay: -6.5s; }
+.car.c3 { --n: 60; animation-duration: 13s; animation-delay: -4s; }
+@keyframes drive {
+  0% { left: calc(-24.0% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: -3.0deg; }
+  4% { left: calc(-18.1% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: -3.0deg; }
+  8% { left: calc(-12.2% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: -3.0deg; }
+  12% { left: calc(-6.2% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: -3.0deg; }
+  16% { left: calc(-0.3% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: -3.0deg; }
+  20% { left: calc(5.6% - var(--n) * var(--px) / 2); bottom: 17.0%; rotate: -6.2deg; }
+  24% { left: calc(11.5% - var(--n) * var(--px) / 2); bottom: 18.7%; rotate: -11.6deg; }
+  28% { left: calc(17.4% - var(--n) * var(--px) / 2); bottom: 21.7%; rotate: -18.8deg; }
+  32% { left: calc(23.4% - var(--n) * var(--px) / 2); bottom: 26.4%; rotate: -26.0deg; }
+  36% { left: calc(29.3% - var(--n) * var(--px) / 2); bottom: 32.6%; rotate: -30.7deg; }
+  40% { left: calc(35.2% - var(--n) * var(--px) / 2); bottom: 39.4%; rotate: -30.7deg; }
+  44% { left: calc(41.1% - var(--n) * var(--px) / 2); bottom: 45.5%; rotate: -24.0deg; }
+  48% { left: calc(47.0% - var(--n) * var(--px) / 2); bottom: 49.0%; rotate: -9.4deg; }
+  52% { left: calc(53.0% - var(--n) * var(--px) / 2); bottom: 49.0%; rotate: 9.4deg; }
+  56% { left: calc(58.9% - var(--n) * var(--px) / 2); bottom: 45.5%; rotate: 24.0deg; }
+  60% { left: calc(64.8% - var(--n) * var(--px) / 2); bottom: 39.4%; rotate: 30.7deg; }
+  64% { left: calc(70.7% - var(--n) * var(--px) / 2); bottom: 32.6%; rotate: 30.7deg; }
+  68% { left: calc(76.6% - var(--n) * var(--px) / 2); bottom: 26.4%; rotate: 26.0deg; }
+  72% { left: calc(82.6% - var(--n) * var(--px) / 2); bottom: 21.7%; rotate: 18.8deg; }
+  76% { left: calc(88.5% - var(--n) * var(--px) / 2); bottom: 18.7%; rotate: 11.6deg; }
+  80% { left: calc(94.4% - var(--n) * var(--px) / 2); bottom: 17.0%; rotate: 6.2deg; }
+  84% { left: calc(100.3% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: 3.0deg; }
+  88% { left: calc(106.2% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: 3.0deg; }
+  92% { left: calc(112.2% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: 3.0deg; }
+  96% { left: calc(118.1% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: 3.0deg; }
+  100% { left: calc(124.0% - var(--n) * var(--px) / 2); bottom: 16.1%; rotate: 3.0deg; }
+}
+@keyframes driveBack {
+  0% { left: calc(124.0% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: 3.0deg; }
+  4% { left: calc(118.1% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: 3.0deg; }
+  8% { left: calc(112.2% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: 3.0deg; }
+  12% { left: calc(106.2% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: 3.0deg; }
+  16% { left: calc(100.3% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: 3.0deg; }
+  20% { left: calc(94.4% - var(--n) * var(--px) / 2); bottom: 11.5%; rotate: 6.2deg; }
+  24% { left: calc(88.5% - var(--n) * var(--px) / 2); bottom: 13.2%; rotate: 11.6deg; }
+  28% { left: calc(82.6% - var(--n) * var(--px) / 2); bottom: 16.2%; rotate: 18.8deg; }
+  32% { left: calc(76.6% - var(--n) * var(--px) / 2); bottom: 20.9%; rotate: 26.0deg; }
+  36% { left: calc(70.7% - var(--n) * var(--px) / 2); bottom: 27.1%; rotate: 30.7deg; }
+  40% { left: calc(64.8% - var(--n) * var(--px) / 2); bottom: 33.9%; rotate: 30.7deg; }
+  44% { left: calc(58.9% - var(--n) * var(--px) / 2); bottom: 40.0%; rotate: 24.0deg; }
+  48% { left: calc(53.0% - var(--n) * var(--px) / 2); bottom: 43.5%; rotate: 9.4deg; }
+  52% { left: calc(47.0% - var(--n) * var(--px) / 2); bottom: 43.5%; rotate: -9.4deg; }
+  56% { left: calc(41.1% - var(--n) * var(--px) / 2); bottom: 40.0%; rotate: -24.0deg; }
+  60% { left: calc(35.2% - var(--n) * var(--px) / 2); bottom: 33.9%; rotate: -30.7deg; }
+  64% { left: calc(29.3% - var(--n) * var(--px) / 2); bottom: 27.1%; rotate: -30.7deg; }
+  68% { left: calc(23.4% - var(--n) * var(--px) / 2); bottom: 20.9%; rotate: -26.0deg; }
+  72% { left: calc(17.4% - var(--n) * var(--px) / 2); bottom: 16.2%; rotate: -18.8deg; }
+  76% { left: calc(11.5% - var(--n) * var(--px) / 2); bottom: 13.2%; rotate: -11.6deg; }
+  80% { left: calc(5.6% - var(--n) * var(--px) / 2); bottom: 11.5%; rotate: -6.2deg; }
+  84% { left: calc(-0.3% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: -3.0deg; }
+  88% { left: calc(-6.2% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: -3.0deg; }
+  92% { left: calc(-12.2% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: -3.0deg; }
+  96% { left: calc(-18.1% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: -3.0deg; }
+  100% { left: calc(-24.0% - var(--n) * var(--px) / 2); bottom: 10.6%; rotate: -3.0deg; }
+}
+.hop { display: block; transform-origin: 50% 90%; animation: hop 3.4s steps(6, end) infinite; }
+.car.c2 .hop { animation-delay: -1.7s; } .car.c3 .hop { animation-delay: -.9s; animation-duration: 4.1s; }
+@keyframes hop { 0%, 68%, 100% { transform: translateY(0); } 72% { transform: translateY(-9px); } 78% { transform: translateY(0); } 84% { transform: translateY(-2px); } 88%, 100% { transform: translateY(0); } }
+/* Sprite: pikselversjon av sidebildet. Bilene vender mot venstre; den som kjører mot høyre er speilvendt */
+.spr { display: block; overflow: hidden; filter: drop-shadow(0 3px 0 rgba(0,0,0,.45)); animation: rumble .4s steps(1, end) infinite; }
+.car.c2 .spr { animation-duration: .32s; } .car.c3 .spr { animation-duration: .5s; }
+.spr img { display: block; width: 100%; max-width: none; height: auto; image-rendering: pixelated; filter: brightness(1.3) contrast(1.05); }
+@keyframes rumble { 0% { transform: translateY(0); } 25% { transform: translateY(-2px); } 50% { transform: translateY(0); } 75% { transform: translateY(-2px); } }
+/* Firkantet støv bak bilen */
+.dust { position: absolute; bottom: 4px; width: 6px; height: 6px; pointer-events: none; z-index: -1; left: 2px; background: #d9cfb6;
+  box-shadow: -9px -6px 0 #cfc4a8, -18px 3px 0 #bdb398, -27px -6px 0 #a79f88; animation: puff .5s steps(4, end) infinite; }
+.lane.down .dust { left: auto; right: 2px; box-shadow: 9px -6px 0 #cfc4a8, 18px 3px 0 #bdb398, 27px -6px 0 #a79f88; }
+@keyframes puff { from { transform: translateX(0); opacity: 1; } to { transform: translateX(calc(var(--dir) * -20px)) translateY(-6px); opacity: 0; } }
+@media (max-width: 960px) {
+  .intro > .road { --px: 2px; position: relative; width: 100%; max-width: none; height: 170px; margin-top: 22px; top: 0; }
+  .lane.up { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .road *, .road::before { animation: none !important; } .dust { display: none; }
+  .car { rotate: 0deg; } .car.c1 { left: 58%; bottom: 14%; } .car.c2 { left: 6%; bottom: 14%; } .car.c3 { left: 30%; bottom: 52%; } .lane.up .car { left: 30%; bottom: 52%; } }

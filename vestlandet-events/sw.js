@@ -1,5 +1,5 @@
-const CACHE = "groundtable-v49";
-const FILES = ["./", "index.html", "styles.css", "app.js", "data.js", "manifest.webmanifest",
+const CACHE = "groundtable-v95";
+const FILES = ["./", "index.html", "styles.css", "premium.css", "sporty.css", "road.css", "img/sq-lastebil.png", "img/sz-pansret.png", "img/sq-jeep.png", "app.js", "season.js", "reveal.js", "data.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
