@@ -305,6 +305,20 @@ function viewSok() {
     <section id="results" aria-live="polite"></section></div>`;
   updateResults();
 }
+/* Lukkede grupper tegnes først når de åpnes (færre DOM-noder = raskere sidebytte). Samme innhold når de er åpne. */
+const LAZY = new Map(); let lazyN = 0;
+function lazyBody(cls, open, make) {
+  if (open) return `<div class="${cls}">${make()}</div>`;
+  LAZY.set(++lazyN, make);
+  return `<div class="${cls}" data-lazy="${lazyN}"></div>`;
+}
+function fillLazy(d) {
+  const b = d.querySelector(":scope > [data-lazy]"); if (!b) return;
+  const make = LAZY.get(Number(b.dataset.lazy)); LAZY.delete(Number(b.dataset.lazy));
+  b.removeAttribute("data-lazy"); if (make) b.innerHTML = make();
+}
+$app.addEventListener("click", (e) => { const sm = e.target.closest("summary"); if (sm && sm.parentElement.matches("details")) fillLazy(sm.parentElement); }, true);
+$app.addEventListener("toggle", (e) => { if (e.target.open) fillLazy(e.target); }, true);
 function monthGroups(evs) {
   const m = new Map();
   evs.forEach((e) => { const k = e.date.slice(0, 7); if (!m.has(k)) m.set(k, []); m.get(k).push(e); });
@@ -315,7 +329,7 @@ function groupSections(evs) {
   const cards = Object.entries(SPORT_GROUPS).map(([g, list]) => {
     const ge = evs.filter((e) => list.includes(e.sport)); if (!ge.length) return "";
     const counts = list.map((s) => [s, ge.filter((e) => e.sport === s).length]).filter(([, c]) => c).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s, c]) => `${esc(s)} ${c}`).join(" · ");
-    return `<details class="grp" style="--c:${GROUP_COLORS[g] || INK}"${g === "Brettsport" ? " open" : ""}><summary>${gIcon(g)}<span class="g-t">${esc(g)}</span><span class="g-s">${counts}</span><span class="g-n">${ge.length}</span></summary><div class="grp-body">${listHtml(ge, "sok")}</div></details>`;
+    return `<details class="grp" style="--c:${GROUP_COLORS[g] || INK}"${g === "Brettsport" ? " open" : ""}><summary>${gIcon(g)}<span class="g-t">${esc(g)}</span><span class="g-s">${counts}</span><span class="g-n">${ge.length}</span></summary>${lazyBody("grp-body", g === "Brettsport", () => listHtml(ge, "sok"))}</details>`;
   }).join("");
   return `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm ghost" data-act="grp-all" data-open="1">Åpne alle</button><button class="btn sm ghost" data-act="grp-all" data-open="0">Lukk alle</button></div>${cards}`;
 }
@@ -443,7 +457,7 @@ function viewNytt() {
     const mon = parse(k), sun = new Date(mon); sun.setDate(mon.getDate() + 6);
     const list = weeks[k].sort(byDate), n = list.length;
     const range = `${mon.getDate()}. ${MON_S[mon.getMonth()]} – ${sun.getDate()}. ${MON_S[sun.getMonth()]}`;
-    return `<details class="week"${i === 0 ? " open" : ""}><summary><span class="wk">Uke ${isoWeek(mon)}</span><span class="wk-range">${range}</span><span class="wk-n">${n} ${n === 1 ? "nytt" : "nye"}</span></summary><div class="week-body">${listHtml(list, "nytt")}</div></details>`;
+    return `<details class="week"${i === 0 ? " open" : ""}><summary><span class="wk">Uke ${isoWeek(mon)}</span><span class="wk-range">${range}</span><span class="wk-n">${n} ${n === 1 ? "nytt" : "nye"}</span></summary>${lazyBody("week-body", i === 0, () => listHtml(list, "nytt"))}</details>`;
   }).join("");
   $app.innerHTML = `<div class="stack"><div><p class="eyebrow dark">Nylig lagt til</p><h1>Nytt i kalenderen</h1><p class="lead">Arrangementer vi har lagt til, samlet per uke. Den nyeste uken ligger øverst. Arrangementer lagt til før 10. november vises ikke her.</p></div>
     <div class="row" style="justify-content:flex-end">${minorSwitch()}</div>
@@ -479,6 +493,7 @@ function viewPlanlagt() {
 /* ---------- Ruting ---------- */
 const VIEWS = { hjem: viewHjem, sport: viewSport, omrade: viewOmrade, maned: viewManed, sok: viewSok, idretter: viewIdretter, nytt: viewNytt, planlagt: viewPlanlagt, kalender: viewKalender, aret: viewAret, mine: viewMine };
 function route() {
+  LAZY.clear();
   const h = (location.hash || "#hjem").slice(1);
   const name = VIEWS[h] ? h : "hjem";
   document.querySelectorAll(".tabs a").forEach((a) => {
