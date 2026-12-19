@@ -1,0 +1,47 @@
+/* Bevegelse (GSAP + Lenis). Kun transform/opacity. Ingen endring i innhold eller layout.
+   Aktiv bare når motion.js har lagt til .gt-motion på <html> (GSAP lastet, ikke redusert bevegelse). */
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* GSAP styrer transform på kort og fliser; CSS-overganger beholdes for farger */
+.gt-motion .card { transition: border-color .25s, background .25s, box-shadow .25s; will-change: auto; }
+.gt-motion .door, .gt-motion .tile { transition: background .3s, color .3s, border-color .3s; }
+.gt-motion .door:hover, .gt-motion .door:focus-visible, .gt-motion .tile:hover { transform: none; }
+
+/* Spotlight: ett delt lag som flyttes til kortet under pekeren (React Bits SpotlightCard, tilpasset).
+   Ingen pseudo-element på hvert kort, så sider med mange kort holder seg raske. Absolutt plassert, påvirker ikke layout. */
+.gt-spot { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--sc, #d4a233) 14%, transparent), transparent 70%);
+  animation: gtSpotIn .3s ease-out both; }
+@keyframes gtSpotIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Menyens glidende markør */
+.tabs { position: relative; }
+.tab-ind { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; will-change: transform, width; }
+.gt-motion .tab-ind { opacity: 1; }
+@media (min-width: 721px) {
+  .gt-motion .tabs a[aria-current="page"]::after { display: none; }
+  .tab-ind { height: 3px; bottom: auto; border-radius: 3px; background: var(--board, #d4a233); }
+}
+@media (max-width: 720px) {
+  .gt-motion .tabs a[aria-current="page"] { background: transparent; }
+  .tab-ind { border-radius: 16px; background: rgba(255, 255, 255, .14); z-index: 0; }
+  .gt-motion .tabs a { position: relative; z-index: 1; }
+}
+.gt-motion .tabs a { transition: color .25s; }
+
+/* Toppfeltet får en myk kant først når innholdet scroller under */
+.gt-motion .top { transition: box-shadow .3s; }
+.gt-motion .top.scrolled { box-shadow: 0 8px 24px -14px rgba(27, 33, 32, .35); }
+
+/* Gammel CSS-avsløring byttes mot GSAP */
+.gt-motion.js-rv .rv { transition: none; }
+
+/* Sidebytte: rask og uten kø. Selve innholdet står klart etter ca. 1 bilde, så kommer bevegelsen. */
+.gt-motion #app.enter > * { animation: pageIn .16s cubic-bezier(.2, .7, .2, 1) both; }
+.gt-motion #app.enter .tile, .gt-motion #app.enter .door, .gt-motion #app.enter .mtile, .gt-motion #app.enter .figs > div,
+.gt-motion #app.enter .grp, .gt-motion #app.enter .mgrp, .gt-motion #app.enter .list > .card, .gt-motion #app.enter .next-board { animation: none; }
+@keyframes pageIn { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
