@@ -935,6 +935,12 @@ const SEED = [
   { id: "bislett-spring-5k-2027", added: "2026-12-16", year: 2027, info: "https://trainerday.com/events/no/bislett-spring-5k-2027", name: "Bislett Spring (5 og 10 km)", m: 1, d: 16, place: "Bislett stadion, Oslo", region: "ostlandet", sport: "Løping" },
   // --- Innsamling 2026-12-17 ---
   { id: "dm-langrenn-hafjell-2027", added: "2026-12-17", year: 2027, url: "https://gotrail.run/no/event/dm-langrend", name: "DM langrenn (Danmarks Skiforbund) med skifestival, Mosetertoppen", m: 3, d: 7, end: 13, place: "Mosetertoppen, Hafjell, Øyer", region: "innlandet", sport: "Langrenn" },
+  // --- Innsamling 2026-12-20 ---
+  { id: "halandsvannet-halvmaraton-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Hålandsvannet halvmaraton (7 km og halvmaraton)", m: 4, d: 7, place: "Randaberg", region: "rogaland", sport: "Løping" },
+  { id: "bryne-bakgards-ultra-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Bryne bakgårds ultra (7 km-runder)", m: 5, d: 8, place: "Bryne", region: "rogaland", sport: "Trailløp" },
+  { id: "algard-sirdal-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Ålgård–Sirdal (100 km)", m: 7, d: 3, place: "Ålgård", region: "rogaland", sport: "Trailløp" },
+  { id: "bolten-swimrun-trailrun-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Bolten Swimrun & Trailrun", m: 8, d: 7, place: "Jørpeland", region: "rogaland", sport: "Trailløp" },
+  { id: "lavterskel-lopet-stavanger-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Lavterskel-løpet (3, 6 og 9 km)", m: 8, d: 8, place: "Stavanger", region: "rogaland", sport: "Løping" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
