@@ -941,6 +941,14 @@ const SEED = [
   { id: "algard-sirdal-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Ålgård–Sirdal (100 km)", m: 7, d: 3, place: "Ålgård", region: "rogaland", sport: "Trailløp" },
   { id: "bolten-swimrun-trailrun-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Bolten Swimrun & Trailrun", m: 8, d: 7, place: "Jørpeland", region: "rogaland", sport: "Trailløp" },
   { id: "lavterskel-lopet-stavanger-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/rogaland/stavanger", name: "Lavterskel-løpet (3, 6 og 9 km)", m: 8, d: 8, place: "Stavanger", region: "rogaland", sport: "Løping" },
+  // --- Innsamling 2026-12-20 (Trøndelag) ---
+  { id: "forbordsfjellet-gjennom-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/trondelag/trondheim", name: "Forbordsfjellet gjennom", m: 4, d: 18, place: "Stjørdal", region: "trondelag", sport: "Trailløp" },
+  { id: "malvikingen-opp-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/trondelag/trondheim", name: "Malvikingen Opp (6 km)", m: 5, d: 1, place: "Vikhammer, Malvik", region: "trondelag", sport: "Trailløp" },
+  { id: "sluppenlopet-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/trondelag/trondheim", name: "Sluppenløpet (6 km)", m: 6, d: 2, place: "Trondheim", region: "trondelag", sport: "Løping" },
+  { id: "forbordsfjellet-opp-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/trondelag/trondheim", name: "Forbordsfjellet opp", m: 6, d: 2, place: "Stjørdal", region: "trondelag", sport: "Trailløp" },
+  { id: "vattan-opp-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/trondelag/trondheim", name: "Våttån opp", m: 8, d: 21, place: "Leksvik", region: "trondelag", sport: "Trailløp" },
+  { id: "eina-sk-klubbrenn-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/trondelag/trondheim", name: "Eina SK klubbrenn klassisk (5 km)", m: 3, d: 7, place: "Buvika", region: "trondelag", sport: "Langrenn" },
+  { id: "poengrenn-skaun-2027", added: "2026-12-20", year: 2027, info: "https://gotrail.run/terrenglopkalender/norge/trondelag/trondheim", name: "Poengrenn Skaun (3, 5 og 6 km)", m: 3, d: 16, place: "Skaun", region: "trondelag", sport: "Langrenn" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
