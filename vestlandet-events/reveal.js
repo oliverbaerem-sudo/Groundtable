@@ -8,6 +8,7 @@
   document.documentElement.classList.add("js-rv");
   const SEL = ".card, .tile, .mtile, .door, .figs > div, details.grp, details.week, .mgrp > .mh, .sec-head, .filters, .cal-head, .legend, .next-board, .empty, form.add, .calg";
   const reveal = (el, delay, instant) => {
+    if (window.__gtReveal) return window.__gtReveal(el, delay, instant);   // GSAP (motion.js)
     el.style.setProperty("--d", delay + "ms");
     if (instant) el.classList.add("now");
     el.classList.add("in");
@@ -29,13 +30,19 @@
     const vh = innerHeight;
     app.querySelectorAll(SEL).forEach((el) => {
       if (el.dataset.rv || el.closest(".season")) return;
+      // Skjult i en lukket gruppe: hopp over (ingen måling), skannes igjen når gruppen åpnes
+      const cd = el.parentElement && el.parentElement.closest("details:not([open])");
+      if (cd) return;
       el.dataset.rv = "1";
       const r = el.getBoundingClientRect();
       if (r.top < vh && r.bottom > 0 && !entering) return;   // oppdatering av samme side: ikke animer på nytt
+      // Lister (grupper, uker, kort) som står i synsfeltet ved sidebytte vises med en gang; sidens fade-inn tar seg av overgangen.
+      if (r.top < vh && r.bottom > 0 && el.matches("details.grp, details.week, .card, .mgrp > .mh")) return;
       el.classList.add("rv");
       io.observe(el);
     });
   };
   new MutationObserver(() => { if (!queued) { queued = true; requestAnimationFrame(scan); } }).observe(app, { childList: true, subtree: true });
+  app.addEventListener("toggle", (e) => { if (e.target.open && !queued) { queued = true; requestAnimationFrame(scan); } }, true);
   scan();
 })();
