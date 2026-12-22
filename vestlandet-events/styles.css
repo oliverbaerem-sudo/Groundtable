@@ -282,7 +282,7 @@ details.grp, details.week { background: var(--surface); border: 1px solid var(--
 /* ---------- Skjema, varsel ---------- */
 form.add { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 20px; display: grid; gap: 14px; }
 .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(90px + env(safe-area-inset-bottom, 0px)); background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(11, 27, 48, .3); z-index: 50; max-width: 90vw; font-weight: 550; font-size: .92rem; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(142px + env(safe-area-inset-bottom, 0px)); background: var(--navy); color: #fff; padding: 11px 18px; border-radius: 10px; box-shadow: 0 8px 24px rgba(11, 27, 48, .3); z-index: 50; max-width: 90vw; font-weight: 550; font-size: .92rem; }
 @media (min-width: 721px) { .toast { bottom: 24px; } body { padding-bottom: 24px; } }
 
 @media (max-width: 560px) {
