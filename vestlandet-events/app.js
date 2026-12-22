@@ -325,13 +325,14 @@ function monthGroups(evs) {
   return [...m.entries()].map(([k, list]) => { const d = parse(k + "-01");
     return `<section class="mgrp"><h3 class="mh">${MONTHS[d.getMonth()]} ${d.getFullYear()}<small>${list.length}</small></h3>${listHtml(list, "sok")}</section>`; }).join("");
 }
+const openCloseAll = `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm ghost" data-act="grp-all" data-open="1">Åpne alle</button><button class="btn sm ghost" data-act="grp-all" data-open="0">Lukk alle</button></div>`;
 function groupSections(evs) {
   const cards = Object.entries(SPORT_GROUPS).map(([g, list]) => {
     const ge = evs.filter((e) => list.includes(e.sport)); if (!ge.length) return "";
     const counts = list.map((s) => [s, ge.filter((e) => e.sport === s).length]).filter(([, c]) => c).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s, c]) => `${esc(s)} ${c}`).join(" · ");
     return `<details class="grp" style="--c:${GROUP_COLORS[g] || INK}"${g === "Brettsport" ? " open" : ""}><summary>${gIcon(g)}<span class="g-t">${esc(g)}</span><span class="g-s">${counts}</span><span class="g-n">${ge.length}</span></summary>${lazyBody("grp-body", g === "Brettsport", () => listHtml(ge, "sok"))}</details>`;
   }).join("");
-  return `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm ghost" data-act="grp-all" data-open="1">Åpne alle</button><button class="btn sm ghost" data-act="grp-all" data-open="0">Lukk alle</button></div>${cards}`;
+  return openCloseAll + cards;
 }
 function updateResults() {
   const q = F.q.trim().toLowerCase();
@@ -461,7 +462,7 @@ function viewNytt() {
   }).join("");
   $app.innerHTML = `<div class="stack"><div><p class="eyebrow dark">Nylig lagt til</p><h1>Nytt i kalenderen</h1><p class="lead">Arrangementer vi har lagt til, samlet per uke. Den nyeste uken ligger øverst. Arrangementer lagt til før 10. november vises ikke her.</p></div>
     <div class="row" style="justify-content:flex-end">${minorSwitch()}</div>
-    ${html || `<div class="empty">Ingen nye arrangementer enda. Nye arrangementer dukker opp her etter hvert.</div>`}</div>`;
+    ${html ? openCloseAll + html : `<div class="empty">Ingen nye arrangementer enda. Nye arrangementer dukker opp her etter hvert.</div>`}</div>`;
 }
 
 
@@ -487,7 +488,7 @@ function viewPlanlagt() {
     return `<details class="grp" style="--c:${GROUP_COLORS[g] || INK}" open><summary>${gIcon(g)}<span class="g-t">${esc(g)}</span><span class="g-s"></span><span class="g-n">${ge.length}</span></summary><div class="grp-body"><ul class="list">${ge.map(plannedCard).join("")}</ul></div></details>`;
   }).join("");
   $app.innerHTML = `<div class="stack"><div><p class="eyebrow dark">Under planlegging</p><h1>Planlagt, dato kommer</h1><p class="lead">Arrangementer som er annonsert, men der arrangøren ikke har offentliggjort en eksakt dato. Vi gjetter aldri datoer. Når datoen er satt, flyttes arrangementet til den vanlige kalenderen.</p></div>
-    ${groups || `<div class="empty">Ingen planlagte arrangementer uten dato akkurat nå.</div>`}</div>`;
+    ${groups ? openCloseAll + groups : `<div class="empty">Ingen planlagte arrangementer uten dato akkurat nå.</div>`}</div>`;
 }
 
 /* ---------- Ruting ---------- */
@@ -541,7 +542,7 @@ document.addEventListener("click", (ev) => {
   if (el.dataset.day !== undefined) { CAL.sel = CAL.sel === el.dataset.day ? "" : el.dataset.day; rerender(); const ds = document.getElementById("daySel"); if (CAL.sel && ds) ds.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
   if (el.dataset.year !== undefined) { YEAR.y += Number(el.dataset.year); viewAret(); window.scrollTo(0, 0); return; }
   const act = el.dataset.act, key = el.dataset.key;
-  if (act === "grp-all") { document.querySelectorAll("details.grp").forEach((d) => { d.open = el.dataset.open === "1"; }); return; }
+  if (act === "grp-all") { document.querySelectorAll("details.grp, details.week").forEach((d) => { d.open = el.dataset.open === "1"; }); return; }
   if (act === "toggle") {
     if (store.joined[key]) { delete store.joined[key]; toast("Fjernet fra mine"); } else { store.joined[key] = "Planlagt"; toast("Lagt til under «Mine»"); }
     save(); rerender();
