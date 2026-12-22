@@ -199,7 +199,8 @@ function viewHjem() {
   $app.innerHTML = `<div class="stack home">
     <section class="intro"><p class="eyebrow">Velkommen til Groundtable</p><h1>Finn ditt <em>neste</em> arrangement</h1>
       <p class="lead">Sports- og idrettsarrangementer fra hele Norge på ett sted, med hovedfokus på Bergen, Oslo, Stavanger og Trondheim. Fra surfing og skate til motorsport, uvanlige idretter og studentarrangementer. Alle er for deltakere fra 18 år, og listen oppdateres hver natt.</p>
-      <form id="homeSearch" class="home-search" role="search"><input type="search" id="hq" placeholder="Søk på navn eller sted" aria-label="Søk"><button class="btn accent" type="submit">Søk</button></form>
+      <form id="homeSearch" class="home-search" role="search"><input type="search" id="hq" placeholder="Søk på navn eller sted" aria-label="Søk på navn eller sted" autocomplete="off"><button class="btn accent" type="submit">Søk</button></form>
+      <div id="hsug" class="suggest" aria-live="polite"></div>
       <div class="road" aria-hidden="true"><div class="lane up"><span class="car c3"><i class="dust"></i><span class="hop"><span class="spr"><img src="img/sz-pansret.png" alt=""></span></span></span></div><div class="lane down"><span class="car c1"><i class="dust"></i><span class="hop"><span class="spr"><img src="img/sq-lastebil.png" alt=""></span></span></span><span class="car c2"><i class="dust"></i><span class="hop"><span class="spr"><img src="img/sq-jeep.png" alt=""></span></span></span></div></div></section>
     ${nextBoard}
     <nav class="doors" aria-label="Utforsk">
@@ -343,7 +344,7 @@ function updateResults() {
   const n = evs.length;
   const label = F.group ? ` i ${F.group.toLowerCase()}` : "";
   const body = !n ? listHtml([], "sok", "Ingen treff. Prøv å fjerne et filter, eller legg til arrangementet selv under «Mine».")
-    : (!F.group && !F.sport) ? groupSections(evs) : monthGroups(evs);
+    : (!q && !F.group && !F.sport) ? groupSections(evs) : monthGroups(evs);
   document.getElementById("results").innerHTML = `<h2 style="margin-bottom:10px">${n} ${n === 1 ? "arrangement" : "arrangementer"}${label}${F.past ? " i år og fremover" : " fremover"}</h2>` + body;
 }
 
@@ -575,6 +576,20 @@ document.addEventListener("change", (ev) => {
   }
 });
 document.addEventListener("input", (ev) => { if (ev.target.id === "q") { F.q = ev.target.value; updateResults(); } });
+/* Forslag mens man skriver på forsiden. */
+document.addEventListener("input", (ev) => {
+  if (ev.target.id !== "hq") return;
+  const q = ev.target.value.trim().toLowerCase();
+  const hits = q ? visible(upcoming(false)).filter((e) => (e.name + " " + e.place).toLowerCase().includes(q)) : [];
+  document.getElementById("hsug").innerHTML = [...new Map(hits.map((e) => [e.name, e])).values()].slice(0, 5)
+    .map((e) => `<button type="button" data-sug="${esc(e.name)}"><b>${esc(e.name)}</b><span>${esc(e.place)} · ${parse(e.date).getDate()}. ${MON_S[parse(e.date).getMonth()]}</span></button>`).join("")
+    || (q ? `<p>Ingen treff</p>` : "");
+});
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-sug]"); if (!b) return;
+  document.getElementById("hq").value = b.dataset.sug;
+  document.getElementById("homeSearch").requestSubmit();
+});
 document.addEventListener("submit", (ev) => {
   if (ev.target.id === "homeSearch") { ev.preventDefault(); Object.assign(F, F0()); F.q = document.getElementById("hq").value.trim(); if (location.hash !== "#sok") location.hash = "#sok"; else viewSok(); return; }
   if (ev.target.id !== "addForm") return;
