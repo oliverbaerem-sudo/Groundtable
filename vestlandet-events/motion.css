@@ -20,6 +20,7 @@ html.lenis, html.lenis body { height: auto; }
 
 /* Menyens glidende markør */
 .tabs { position: relative; }
+@media (max-width: 720px) { .tabs { position: fixed; } } /* bunnmenyen er fast på mobil */
 .tab-ind { position: absolute; left: 0; top: 0; pointer-events: none; opacity: 0; will-change: transform, width; }
 .gt-motion .tab-ind { opacity: 1; }
 @media (min-width: 721px) {
@@ -45,3 +46,17 @@ html.lenis, html.lenis body { height: auto; }
 .gt-motion #app.enter .tile, .gt-motion #app.enter .door, .gt-motion #app.enter .mtile, .gt-motion #app.enter .figs > div,
 .gt-motion #app.enter .grp, .gt-motion #app.enter .mgrp, .gt-motion #app.enter .list > .card, .gt-motion #app.enter .next-board { animation: none; }
 @keyframes pageIn { from { opacity: .35; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Kalender på mobil: filtre i én rad som scroller sidelengs, runde prikker i dagene, ingen tegnforklaring */
+@media (max-width: 720px) {
+  .calg { flex-wrap: nowrap; overflow-x: auto; margin-right: -20px; padding: 0 20px 4px 0; scrollbar-width: none; }
+  .calg::-webkit-scrollbar { display: none; }
+  .calg .chip { flex: none; min-height: 32px; padding: 2px 11px; font-size: .76rem; }
+  .legend { display: none; }
+  .pill, .pill.more, .pill.mine { width: 7px; height: 7px; min-width: 0; padding: 0; border: 0; font-size: 0; border-radius: 50%; }
+  .pill.mine { box-shadow: 0 0 0 1.5px var(--navy); }
+  .day .dots { gap: 3px; }
+  .day { min-height: 64px; padding: 6px 2px; gap: 5px; }
+  .day .n { font-size: 1rem; }
+  .tabs a { font-size: .72rem; letter-spacing: .02em; padding: 10px 0; }
+}
