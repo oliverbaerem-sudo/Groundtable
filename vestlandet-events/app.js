@@ -199,7 +199,8 @@ function viewHjem() {
   $app.innerHTML = `<div class="stack home">
     <section class="intro"><p class="eyebrow">Velkommen til Groundtable</p><h1>Finn ditt <em>neste</em> arrangement</h1>
       <p class="lead">Sports- og idrettsarrangementer fra hele Norge på ett sted, med hovedfokus på Bergen, Oslo, Stavanger og Trondheim. Fra surfing og skate til motorsport, uvanlige idretter og studentarrangementer. Alle er for deltakere fra 18 år, og listen oppdateres hver natt.</p>
-      <form id="homeSearch" class="home-search" role="search"><input type="search" id="hq" placeholder="Søk på navn eller sted" aria-label="Søk"><button class="btn accent" type="submit">Søk</button></form>
+      <form id="homeSearch" class="home-search" role="search"><input type="search" id="hq" placeholder="Søk på navn eller sted" aria-label="Søk på navn eller sted" autocomplete="off"><button class="btn accent" type="submit">Søk</button></form>
+      <div id="hsug" class="suggest" aria-live="polite"></div>
       <div class="road" aria-hidden="true"><div class="lane up"><span class="car c3"><i class="dust"></i><span class="hop"><span class="spr"><img src="img/sz-pansret.png" alt=""></span></span></span></div><div class="lane down"><span class="car c1"><i class="dust"></i><span class="hop"><span class="spr"><img src="img/sq-lastebil.png" alt=""></span></span></span><span class="car c2"><i class="dust"></i><span class="hop"><span class="spr"><img src="img/sq-jeep.png" alt=""></span></span></span></div></div></section>
     ${nextBoard}
     <nav class="doors" aria-label="Utforsk">
@@ -325,13 +326,14 @@ function monthGroups(evs) {
   return [...m.entries()].map(([k, list]) => { const d = parse(k + "-01");
     return `<section class="mgrp"><h3 class="mh">${MONTHS[d.getMonth()]} ${d.getFullYear()}<small>${list.length}</small></h3>${listHtml(list, "sok")}</section>`; }).join("");
 }
+const openCloseAll = `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm ghost" data-act="grp-all" data-open="1">Åpne alle</button><button class="btn sm ghost" data-act="grp-all" data-open="0">Lukk alle</button></div>`;
 function groupSections(evs) {
   const cards = Object.entries(SPORT_GROUPS).map(([g, list]) => {
     const ge = evs.filter((e) => list.includes(e.sport)); if (!ge.length) return "";
     const counts = list.map((s) => [s, ge.filter((e) => e.sport === s).length]).filter(([, c]) => c).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([s, c]) => `${esc(s)} ${c}`).join(" · ");
     return `<details class="grp" style="--c:${GROUP_COLORS[g] || INK}"${g === "Brettsport" ? " open" : ""}><summary>${gIcon(g)}<span class="g-t">${esc(g)}</span><span class="g-s">${counts}</span><span class="g-n">${ge.length}</span></summary>${lazyBody("grp-body", g === "Brettsport", () => listHtml(ge, "sok"))}</details>`;
   }).join("");
-  return `<div class="row" style="justify-content:flex-end;margin-bottom:8px"><button class="btn sm ghost" data-act="grp-all" data-open="1">Åpne alle</button><button class="btn sm ghost" data-act="grp-all" data-open="0">Lukk alle</button></div>${cards}`;
+  return openCloseAll + cards;
 }
 function updateResults() {
   const q = F.q.trim().toLowerCase();
@@ -342,7 +344,7 @@ function updateResults() {
   const n = evs.length;
   const label = F.group ? ` i ${F.group.toLowerCase()}` : "";
   const body = !n ? listHtml([], "sok", "Ingen treff. Prøv å fjerne et filter, eller legg til arrangementet selv under «Mine».")
-    : (!F.group && !F.sport) ? groupSections(evs) : monthGroups(evs);
+    : (!q && !F.group && !F.sport) ? groupSections(evs) : monthGroups(evs);
   document.getElementById("results").innerHTML = `<h2 style="margin-bottom:10px">${n} ${n === 1 ? "arrangement" : "arrangementer"}${label}${F.past ? " i år og fremover" : " fremover"}</h2>` + body;
 }
 
@@ -461,7 +463,7 @@ function viewNytt() {
   }).join("");
   $app.innerHTML = `<div class="stack"><div><p class="eyebrow dark">Nylig lagt til</p><h1>Nytt i kalenderen</h1><p class="lead">Arrangementer vi har lagt til, samlet per uke. Den nyeste uken ligger øverst. Arrangementer lagt til før 10. november vises ikke her.</p></div>
     <div class="row" style="justify-content:flex-end">${minorSwitch()}</div>
-    ${html || `<div class="empty">Ingen nye arrangementer enda. Nye arrangementer dukker opp her etter hvert.</div>`}</div>`;
+    ${html ? openCloseAll + html : `<div class="empty">Ingen nye arrangementer enda. Nye arrangementer dukker opp her etter hvert.</div>`}</div>`;
 }
 
 
@@ -487,7 +489,7 @@ function viewPlanlagt() {
     return `<details class="grp" style="--c:${GROUP_COLORS[g] || INK}" open><summary>${gIcon(g)}<span class="g-t">${esc(g)}</span><span class="g-s"></span><span class="g-n">${ge.length}</span></summary><div class="grp-body"><ul class="list">${ge.map(plannedCard).join("")}</ul></div></details>`;
   }).join("");
   $app.innerHTML = `<div class="stack"><div><p class="eyebrow dark">Under planlegging</p><h1>Planlagt, dato kommer</h1><p class="lead">Arrangementer som er annonsert, men der arrangøren ikke har offentliggjort en eksakt dato. Vi gjetter aldri datoer. Når datoen er satt, flyttes arrangementet til den vanlige kalenderen.</p></div>
-    ${groups || `<div class="empty">Ingen planlagte arrangementer uten dato akkurat nå.</div>`}</div>`;
+    ${groups ? openCloseAll + groups : `<div class="empty">Ingen planlagte arrangementer uten dato akkurat nå.</div>`}</div>`;
 }
 
 /* ---------- Ruting ---------- */
@@ -541,7 +543,7 @@ document.addEventListener("click", (ev) => {
   if (el.dataset.day !== undefined) { CAL.sel = CAL.sel === el.dataset.day ? "" : el.dataset.day; rerender(); const ds = document.getElementById("daySel"); if (CAL.sel && ds) ds.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); return; }
   if (el.dataset.year !== undefined) { YEAR.y += Number(el.dataset.year); viewAret(); window.scrollTo(0, 0); return; }
   const act = el.dataset.act, key = el.dataset.key;
-  if (act === "grp-all") { document.querySelectorAll("details.grp").forEach((d) => { d.open = el.dataset.open === "1"; }); return; }
+  if (act === "grp-all") { document.querySelectorAll("details.grp, details.week").forEach((d) => { d.open = el.dataset.open === "1"; }); return; }
   if (act === "toggle") {
     if (store.joined[key]) { delete store.joined[key]; toast("Fjernet fra mine"); } else { store.joined[key] = "Planlagt"; toast("Lagt til under «Mine»"); }
     save(); rerender();
@@ -574,6 +576,20 @@ document.addEventListener("change", (ev) => {
   }
 });
 document.addEventListener("input", (ev) => { if (ev.target.id === "q") { F.q = ev.target.value; updateResults(); } });
+/* Forslag mens man skriver på forsiden. */
+document.addEventListener("input", (ev) => {
+  if (ev.target.id !== "hq") return;
+  const q = ev.target.value.trim().toLowerCase();
+  const hits = q ? visible(upcoming(false)).filter((e) => (e.name + " " + e.place).toLowerCase().includes(q)) : [];
+  document.getElementById("hsug").innerHTML = [...new Map(hits.map((e) => [e.name, e])).values()].slice(0, 5)
+    .map((e) => `<button type="button" data-sug="${esc(e.name)}"><b>${esc(e.name)}</b><span>${esc(e.place)} · ${parse(e.date).getDate()}. ${MON_S[parse(e.date).getMonth()]}</span></button>`).join("")
+    || (q ? `<p>Ingen treff</p>` : "");
+});
+document.addEventListener("click", (ev) => {
+  const b = ev.target.closest("[data-sug]"); if (!b) return;
+  document.getElementById("hq").value = b.dataset.sug;
+  document.getElementById("homeSearch").requestSubmit();
+});
 document.addEventListener("submit", (ev) => {
   if (ev.target.id === "homeSearch") { ev.preventDefault(); Object.assign(F, F0()); F.q = document.getElementById("hq").value.trim(); if (location.hash !== "#sok") location.hash = "#sok"; else viewSok(); return; }
   if (ev.target.id !== "addForm") return;

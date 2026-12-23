@@ -31,11 +31,11 @@ body { background: var(--bg); }
 .install { background: var(--ink); color: #fff; border-radius: 99px; padding: 9px 16px; }
 @media (max-width: 720px) {
   .top { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
-  .tabs { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-radius: 22px; background: rgba(21, 23, 27, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 6px; box-shadow: 0 12px 30px rgba(21, 23, 27, .3); }
+  .tabs { left: 12px; right: 12px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); border-radius: 22px; background: rgba(21, 23, 27, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 6px; box-shadow: 0 12px 30px rgba(21, 23, 27, .3); }
   .tabs a { color: #b4b1a8; border-radius: 16px; }
   .tabs a[aria-current="page"] { color: #fff; background: rgba(255, 255, 255, .12); }
   .tabs a[aria-current="page"]::after { display: none; }
-  body { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }
 }
 main { padding-top: 44px; }
 .eyebrow { color: var(--ink-2); display: flex; align-items: center; gap: 9px; letter-spacing: .14em; }
@@ -169,3 +169,10 @@ form.add { background: var(--surface); border-radius: 24px; box-shadow: none; }
 .season-svg .s-m circle { fill: #111214; }
 .season-now .s-top { font-weight: 600; }
 .season-head h2 em { color: var(--board); }
+
+/* .intro arver hvit tekst fra det gamle mørke banneret; søkefeltet må være mørkt. */
+.home-search input, .suggest { color: var(--ink); }
+.suggest { max-width: 480px; margin-top: 6px; }
+.suggest:empty { display: none; }
+.suggest button { display: grid; width: 100%; text-align: left; background: var(--surface); border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; cursor: pointer; }
+.suggest span, .suggest p { color: var(--ink-2); font-size: .85rem; }
