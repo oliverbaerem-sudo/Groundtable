@@ -165,7 +165,7 @@ const SEED = [
   { id: "siddislopet-stavanger", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/siddisl-pet-5bc82e37", name: "Siddisløpet (8,1 km)", m: 4, d: 24, place: "Stavanger", region: "rogaland", sport: "Løping" },
   { id: "stavanger-5k", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/stavanger-5k", name: "Stavanger 5K", m: 5, d: 29, place: "Stavanger", region: "rogaland", sport: "Løping" },
   { id: "nordsjorittet", added: "2026-11-17", year: 2027, info: "https://www.fjordnorway.com/en/events/nordsjorittet-from-egersund-to-sandnes-eayoxbzsnwvpdoycruchq", name: "Nordsjørittet", m: 6, d: 12, place: "Egersund–Sandnes", region: "rogaland", sport: "Sykling" },
-  { id: "sommernattslopet-stavanger", added: "2026-11-17", year: 2027, info: "https://running.life/en/event/sommernattslopet-stavanger", name: "Sommernattsløpet Stavanger", m: 6, d: 15, place: "Stavanger", region: "rogaland", sport: "Løping" },
+  { id: "sommernattslopet-stavanger", added: "2026-11-17", year: 2027, info: "https://running.life/en/event/sommernattslopet-stavanger", name: "Sommernattsløpet Stavanger", m: 8, d: 14, place: "Stavanger", region: "rogaland", sport: "Løping" },
   { id: "storlirennet", added: "2026-11-17", year: 2027, url: "https://skiclassics.com/events/challengers/storlirennet/", name: "Storlirennet", m: 4, d: 10, place: "Storlien–Meråker", region: "trondelag", sport: "Langrenn" },
   { id: "arctic-alta-fatbike", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/arctic-alta-fatbikerace-2027-2027", name: "Arctic Alta Fatbikerace (46 km)", m: 2, d: 21, place: "Alta", region: "nord", sport: "Terrengsykling" },
   { id: "arctic-alta-skimaraton", added: "2026-11-17", year: 2027, info: "https://trainerday.com/events/no/arctic-alta-skimaraton-2027", name: "Arctic Alta Skimaraton", m: 2, d: 20, place: "Alta", region: "nord", sport: "Langrenn" },
@@ -980,6 +980,8 @@ const SEED = [
   { id: "saeterveglopet-2027", added: "2026-12-23", year: 2027, info: "https://running.life/en/event/saeterveglopet", name: "Sætervegløpet (forventet dato)", m: 5, d: 27, place: "Trøndelag", region: "trondelag", sport: "Trailløp" },
   { id: "gatebil-on-ice-hurdal-2027", added: "2026-12-23", year: 2027, official: "Gatebil", url: "https://www.gatebil.no/events", name: "Gatebil On Ice (Hurdal Ring)", m: 2, d: 13, place: "Hurdal", region: "ostlandet", sport: "Racing og roadracing" },
   { id: "arctic-race-of-norway-2027", added: "2026-12-23", year: 2027, url: "https://www.arctic-race-of-norway.com/en", info: "https://www.domestiquecycling.com/en/cycling-races/arctic-race-of-norway/2027/", name: "Arctic Race of Norway (UCI-etapperitt, 4 dager; rute avsløres 6. januar)", m: 8, d: 12, end: 15, place: "Finnmark", region: "nord", sport: "Sykling", big: true },
+  // --- Innsamling 2026-12-26 ---
+  { id: "kalas-skjebergrittet-nm-maraton-2027", added: "2026-12-26", year: 2027, info: "https://trainerday.com/events/no/kalas-skjebergrittet-nm-maraton", name: "Kalas Skjebergrittet – NM maraton terrengsykling (65 km)", m: 6, d: 19, place: "Skjeberg, Sarpsborg", region: "ostlandet", sport: "Terrengsykling" },
 ];
 
 // Planlagt, men dato ikke fastsatt. Vises i fanen «Planlagt». Kun arrangementer som arrangøren selv har annonsert uten eksakt dato.
